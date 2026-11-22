@@ -197,4 +197,85 @@ TEST(ExecutorTest, should_return_facing_E_given_command_is_R_and_facing_is_N)
 }
 
 
+// command sequences
+TEST(ExecutorTest, should_keep_pose_when_command_is_empty)
+{
+    // given
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({3, -2, 'E'}));
+
+    // when
+    executor->Execute("");
+
+    // then
+    const Pose target({3, -2, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorTest, should_move_three_steps_from_nonzero_position)
+{
+    // given
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({3, -2, 'W'}));
+
+    // when
+    executor->Execute("MMM");
+
+    // then
+    const Pose target({0, -2, 'W'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorTest, should_return_original_pose_after_four_left_turns)
+{
+    // given
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({3, -2, 'E'}));
+
+    // when
+    executor->Execute("LLLL");
+
+    // then
+    const Pose target({3, -2, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorTest, should_return_original_pose_after_four_right_turns)
+{
+    // given
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({3, -2, 'E'}));
+
+    // when
+    executor->Execute("RRRR");
+
+    // then
+    const Pose target({3, -2, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorTest, should_follow_mixed_movement_and_turn_commands)
+{
+    // given
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'N'}));
+
+    // when
+    executor->Execute("MLMMRM");
+
+    // then
+    const Pose target({-2, 2, 'N'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorTest, should_keep_state_between_execute_calls)
+{
+    // given
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({2, -1, 'E'}));
+
+    // when
+    executor->Execute("MM");
+    executor->Execute("LMM");
+    executor->Execute("RM");
+
+    // then
+    const Pose target({5, 1, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
 }
