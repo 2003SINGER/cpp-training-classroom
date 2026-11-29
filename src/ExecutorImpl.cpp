@@ -17,14 +17,19 @@ ExecutorImpl::ExecutorImpl(const Pose& pose) noexcept : pose(pose)
 void ExecutorImpl::Execute(const std::string& commands) noexcept
 {
     for (const auto cmd : commands) {
+        std::unique_ptr<ICommand> cmder;
+
         if (cmd == 'M') {
-            auto cmder = std::make_unique<MoveCommand>();
-            cmder->DoOperate(*this);
+            cmder = std::make_unique<MoveCommand>();
         } else if (cmd == 'L') {
-            auto cmder = std::make_unique<TurnLeftCommand>();
-            cmder->DoOperate(*this);
+            cmder = std::make_unique<TurnLeftCommand>();
         } else if (cmd == 'R') {
-            auto cmder = std::make_unique<TurnRightCommand>();
+            cmder = std::make_unique<TurnRightCommand>();
+        } else if (cmd == 'F') {
+            cmder = std::make_unique<FastCommand>();
+        }
+
+        if (cmder) {
             cmder->DoOperate(*this);
         }
     }
@@ -67,6 +72,16 @@ void ExecutorImpl::TurnRight() noexcept
     } else if (pose.heading == 'N') {
         pose.heading = 'E';
     }
+}
+
+void ExecutorImpl::Fast() noexcept
+{
+    fast = !fast;
+}
+
+bool ExecutorImpl::IsFast() const noexcept
+{
+    return fast;
 }
 
 Pose ExecutorImpl::Query() const noexcept
