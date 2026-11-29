@@ -3,6 +3,7 @@
 #include <memory>
 
 #include "Executor.hpp"
+#include "PoseEq.hpp"
 
 namespace adas
 {
