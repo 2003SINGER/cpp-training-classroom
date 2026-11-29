@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Direction.hpp"
 #include "Executor.hpp"
 
 namespace adas
@@ -20,7 +21,8 @@ public:
     Pose Query() const noexcept;
 
 private:
-    Pose pose;
+    Point point;
+    const Direction* facing;
     bool fast{false};
 };
 }  // namespace adas
