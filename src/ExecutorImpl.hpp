@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Executor.hpp"
+#include "PoseHandler.hpp"
 
 namespace adas
 {
@@ -17,16 +18,7 @@ public:
     void Execute(const std::string& command) noexcept override;
     Pose Query(void) const noexcept override;
 
-public:
-    void Move() noexcept;
-    void TurnLeft() noexcept;
-    void TurnRight() noexcept;
-
-    void Fast() noexcept;
-    bool IsFast() const noexcept;
-
 private:
-    Pose pose;
-    bool fast{false};
+    PoseHandler poseHandler;
 };
 }  // namespace adas
