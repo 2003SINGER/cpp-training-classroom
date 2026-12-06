@@ -2,8 +2,6 @@
 
 #include "PoseHandler.hpp"
 
-#include <functional>
-
 namespace adas
 {
 /*
@@ -63,41 +61,45 @@ public:
 class MoveCommand final
 {
 public:
-    std::function<void(PoseHandler&)> operate = [](PoseHandler& poseHandler) noexcept {
+    void operator()(PoseHandler& poseHandler) const noexcept
+    {
         if (poseHandler.IsFast()) {
             poseHandler.Move();
         }
         poseHandler.Move();
-    };
+    }
 };
 
 class TurnLeftCommand final
 {
 public:
-    std::function<void(PoseHandler&)> operate = [](PoseHandler& poseHandler) noexcept {
+    void operator()(PoseHandler& poseHandler) const noexcept
+    {
         if (poseHandler.IsFast()) {
             poseHandler.Move();
         }
         poseHandler.TurnLeft();
-    };
+    }
 };
 
 class TurnRightCommand final
 {
 public:
-    std::function<void(PoseHandler&)> operate = [](PoseHandler& poseHandler) noexcept {
+    void operator()(PoseHandler& poseHandler) const noexcept
+    {
         if (poseHandler.IsFast()) {
             poseHandler.Move();
         }
         poseHandler.TurnRight();
-    };
+    }
 };
 
 class FastCommand final
 {
 public:
-    std::function<void(PoseHandler&)> operate = [](PoseHandler& poseHandler) noexcept {
+    void operator()(PoseHandler& poseHandler) const noexcept
+    {
         poseHandler.Fast();
-    };
+    }
 };
 }  // namespace adas
