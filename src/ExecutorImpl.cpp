@@ -1,10 +1,8 @@
 #include "ExecutorImpl.hpp"
 
-#include "Command.hpp"
+#include "CmderFactory.hpp"
 
-#include <functional>
 #include <new>
-#include <unordered_map>
 
 namespace adas
 {
@@ -19,19 +17,11 @@ ExecutorImpl::ExecutorImpl(const Pose& pose) noexcept : poseHandler(pose)
 
 void ExecutorImpl::Execute(const std::string& commands) noexcept
 {
-    const std::unordered_map<char, std::function<void(PoseHandler&)>> commandMap{
-        {'M', MoveCommand{}},
-        {'L', TurnLeftCommand{}},
-        {'R', TurnRightCommand{}},
-        {'F', FastCommand{}},
-        {'B', ReverseCommand{}},
-    };
+    static const CmderFactory factory;
+    const auto cmders = factory.GetCmders(commands);
 
-    for (const auto cmd : commands) {
-        const auto it = commandMap.find(cmd);
-        if (it != commandMap.end()) {
-            it->second(poseHandler);
-        }
+    for (const auto& cmder : cmders) {
+        cmder(poseHandler);
     }
 }
 
