@@ -19,11 +19,13 @@ ExecutorImpl::ExecutorImpl(const Pose& pose) noexcept : poseHandler(pose)
 
 void ExecutorImpl::Execute(const std::string& commands) noexcept
 {
-    std::unordered_map<char, std::function<void(PoseHandler&)>> commandMap;
-    commandMap.emplace('M', MoveCommand{});
-    commandMap.emplace('L', TurnLeftCommand{});
-    commandMap.emplace('R', TurnRightCommand{});
-    commandMap.emplace('F', FastCommand{});
+    const std::unordered_map<char, std::function<void(PoseHandler&)>> commandMap{
+        {'M', MoveCommand{}},
+        {'L', TurnLeftCommand{}},
+        {'R', TurnRightCommand{}},
+        {'F', FastCommand{}},
+        {'B', ReverseCommand{}},
+    };
 
     for (const auto cmd : commands) {
         const auto it = commandMap.find(cmd);

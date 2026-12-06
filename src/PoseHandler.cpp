@@ -7,9 +7,15 @@ PoseHandler::PoseHandler(const Pose& pose) noexcept
 {
 }
 
-void PoseHandler::Move() noexcept
+void PoseHandler::Forward() noexcept
 {
     point += facing->Move();
+}
+
+void PoseHandler::Backward() noexcept
+{
+    const auto& step = facing->Move();
+    point += {-step.GetX(), -step.GetY()};
 }
 
 void PoseHandler::TurnLeft() noexcept
@@ -30,6 +36,16 @@ void PoseHandler::Fast() noexcept
 bool PoseHandler::IsFast() const noexcept
 {
     return fast;
+}
+
+void PoseHandler::Reverse() noexcept
+{
+    reverse = !reverse;
+}
+
+bool PoseHandler::IsReverse() const noexcept
+{
+    return reverse;
 }
 
 Pose PoseHandler::Query() const noexcept

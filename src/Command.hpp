@@ -63,10 +63,14 @@ class MoveCommand final
 public:
     void operator()(PoseHandler& poseHandler) const noexcept
     {
-        if (poseHandler.IsFast()) {
-            poseHandler.Move();
+        const int steps = poseHandler.IsFast() ? 2 : 1;
+        for (int step = 0; step < steps; ++step) {
+            if (poseHandler.IsReverse()) {
+                poseHandler.Backward();
+            } else {
+                poseHandler.Forward();
+            }
         }
-        poseHandler.Move();
     }
 };
 
@@ -76,9 +80,17 @@ public:
     void operator()(PoseHandler& poseHandler) const noexcept
     {
         if (poseHandler.IsFast()) {
-            poseHandler.Move();
+            if (poseHandler.IsReverse()) {
+                poseHandler.Backward();
+            } else {
+                poseHandler.Forward();
+            }
         }
-        poseHandler.TurnLeft();
+        if (poseHandler.IsReverse()) {
+            poseHandler.TurnRight();
+        } else {
+            poseHandler.TurnLeft();
+        }
     }
 };
 
@@ -88,9 +100,17 @@ public:
     void operator()(PoseHandler& poseHandler) const noexcept
     {
         if (poseHandler.IsFast()) {
-            poseHandler.Move();
+            if (poseHandler.IsReverse()) {
+                poseHandler.Backward();
+            } else {
+                poseHandler.Forward();
+            }
         }
-        poseHandler.TurnRight();
+        if (poseHandler.IsReverse()) {
+            poseHandler.TurnLeft();
+        } else {
+            poseHandler.TurnRight();
+        }
     }
 };
 
@@ -100,6 +120,15 @@ public:
     void operator()(PoseHandler& poseHandler) const noexcept
     {
         poseHandler.Fast();
+    }
+};
+
+class ReverseCommand final
+{
+public:
+    void operator()(PoseHandler& poseHandler) const noexcept
+    {
+        poseHandler.Reverse();
     }
 };
 }  // namespace adas
