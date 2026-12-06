@@ -2,7 +2,7 @@
 
 #include "Command.hpp"
 
-#include <memory>
+#include <functional>
 #include <new>
 #include <unordered_map>
 
@@ -19,16 +19,20 @@ ExecutorImpl::ExecutorImpl(const Pose& pose) noexcept : poseHandler(pose)
 
 void ExecutorImpl::Execute(const std::string& commands) noexcept
 {
-    std::unordered_map<char, std::unique_ptr<ICommand>> commandMap;
-    commandMap.emplace('M', std::make_unique<MoveCommand>());
-    commandMap.emplace('L', std::make_unique<TurnLeftCommand>());
-    commandMap.emplace('R', std::make_unique<TurnRightCommand>());
-    commandMap.emplace('F', std::make_unique<FastCommand>());
+    std::unordered_map<char, std::function<void(PoseHandler&)>> commandMap;
+    MoveCommand moveCommand;
+    commandMap.emplace('M', moveCommand.operate);
+    TurnLeftCommand turnLeftCommand;
+    commandMap.emplace('L', turnLeftCommand.operate);
+    TurnRightCommand turnRightCommand;
+    commandMap.emplace('R', turnRightCommand.operate);
+    FastCommand fastCommand;
+    commandMap.emplace('F', fastCommand.operate);
 
     for (const auto cmd : commands) {
         const auto it = commandMap.find(cmd);
         if (it != commandMap.end()) {
-            it->second->DoOperate(poseHandler);
+            it->second(poseHandler);
         }
     }
 }
