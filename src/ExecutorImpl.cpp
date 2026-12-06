@@ -1,7 +1,9 @@
 #include "ExecutorImpl.hpp"
 
 #include "CmderFactory.hpp"
+#include "Singleton.hpp"
 
+#include <algorithm>
 #include <new>
 
 namespace adas
@@ -17,12 +19,10 @@ ExecutorImpl::ExecutorImpl(const Pose& pose) noexcept : poseHandler(pose)
 
 void ExecutorImpl::Execute(const std::string& commands) noexcept
 {
-    static const CmderFactory factory;
-    const auto cmders = factory.GetCmders(commands);
-
-    for (const auto& cmder : cmders) {
+    const auto cmders = Singleton<CmderFactory>::Instance().GetCmders(commands);
+    std::for_each(cmders.begin(), cmders.end(), [this](const CmderFactory::Cmder& cmder) noexcept {
         cmder(poseHandler);
-    }
+    });
 }
 
 Pose ExecutorImpl::Query() const noexcept
