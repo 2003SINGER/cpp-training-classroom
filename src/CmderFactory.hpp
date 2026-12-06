@@ -9,6 +9,9 @@
 
 namespace adas
 {
+using Cmder = std::function<void(PoseHandler&)>;
+using CmderList = std::list<Cmder>;
+
 class CmderFactory final
 {
 public:
@@ -16,8 +19,7 @@ public:
     CmderFactory(const CmderFactory&) = delete;
     CmderFactory& operator=(const CmderFactory&) = delete;
 
-    using Cmder = std::function<void(PoseHandler&)>;
-    std::list<Cmder> GetCmders(const std::string& commands) const;
+    CmderList GetCmders(const std::string& commands) const;
 
 private:
     const std::unordered_map<char, Cmder> cmderMap{
