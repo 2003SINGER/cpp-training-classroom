@@ -2,12 +2,13 @@
 
 namespace adas
 {
-CmderList CmderFactory::GetCmders(const std::string& commands) const
+CmderList CmderFactory::GetCmders(const std::string& commands, VehicleType vehicleType) const
 {
+    const auto& commandMap = vehicleType == VehicleType::SportsCar ? sportsCarCmderMap : cmderMap;
     CmderList cmders;
     for (const auto cmd : commands) {
-        const auto it = cmderMap.find(cmd);
-        if (it != cmderMap.end()) {
+        const auto it = commandMap.find(cmd);
+        if (it != commandMap.end()) {
             cmders.push_back(it->second);
         }
     }

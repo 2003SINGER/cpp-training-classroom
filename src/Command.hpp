@@ -61,17 +61,20 @@ public:
 class MoveCommand final
 {
 public:
+    explicit MoveCommand(int normalSteps = 1) noexcept : normalSteps(normalSteps)
+    {
+    }
+
     void operator()(PoseHandler& poseHandler) const noexcept
     {
-        const int steps = poseHandler.IsFast() ? 2 : 1;
+        const int steps = poseHandler.IsFast() ? normalSteps * 2 : normalSteps;
         for (int step = 0; step < steps; ++step) {
-            if (poseHandler.IsReverse()) {
-                poseHandler.Backward();
-            } else {
-                poseHandler.Forward();
-            }
+            poseHandler.MoveOneStep();
         }
     }
+
+private:
+    int normalSteps;
 };
 
 class TurnLeftCommand final
@@ -80,11 +83,7 @@ public:
     void operator()(PoseHandler& poseHandler) const noexcept
     {
         if (poseHandler.IsFast()) {
-            if (poseHandler.IsReverse()) {
-                poseHandler.Backward();
-            } else {
-                poseHandler.Forward();
-            }
+            poseHandler.MoveOneStep();
         }
         if (poseHandler.IsReverse()) {
             poseHandler.TurnRight();
@@ -100,17 +99,24 @@ public:
     void operator()(PoseHandler& poseHandler) const noexcept
     {
         if (poseHandler.IsFast()) {
-            if (poseHandler.IsReverse()) {
-                poseHandler.Backward();
-            } else {
-                poseHandler.Forward();
-            }
+            poseHandler.MoveOneStep();
         }
         if (poseHandler.IsReverse()) {
             poseHandler.TurnLeft();
         } else {
             poseHandler.TurnRight();
         }
+    }
+};
+
+template <typename Turn>
+class SportsCarTurnCommand final
+{
+public:
+    void operator()(PoseHandler& poseHandler) const noexcept
+    {
+        Turn{}(poseHandler);
+        poseHandler.MoveOneStep();
     }
 };
 

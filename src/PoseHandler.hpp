@@ -15,6 +15,7 @@ public:
 
     void Forward() noexcept;
     void Backward() noexcept;
+    void MoveOneStep() noexcept;
     void TurnLeft() noexcept;
     void TurnRight() noexcept;
     void Fast() noexcept;

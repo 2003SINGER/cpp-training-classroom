@@ -8,7 +8,7 @@ namespace adas
 class ExecutorImpl final : public Executor
 {
 public:
-    explicit ExecutorImpl(const Pose& pose) noexcept;
+    ExecutorImpl(const Pose& pose, VehicleType vehicleType) noexcept;
     ~ExecutorImpl() noexcept = default;
 
     ExecutorImpl(const ExecutorImpl&) = delete;
@@ -20,5 +20,6 @@ public:
 
 private:
     PoseHandler poseHandler;
+    const VehicleType vehicleType;
 };
 }  // namespace adas

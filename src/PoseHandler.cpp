@@ -18,6 +18,15 @@ void PoseHandler::Backward() noexcept
     point += {-step.GetX(), -step.GetY()};
 }
 
+void PoseHandler::MoveOneStep() noexcept
+{
+    if (IsReverse()) {
+        Backward();
+    } else {
+        Forward();
+    }
+}
+
 void PoseHandler::TurnLeft() noexcept
 {
     facing = &facing->LeftOne();

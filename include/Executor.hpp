@@ -10,11 +10,14 @@ struct Pose {
     char heading;
 };
 
+enum class VehicleType { Normal, SportsCar };
+
 class Executor
 {
 public:
     // Caller should delete *executor when it is no longer needed.
     static Executor* NewExecutor(const Pose& pose = {0, 0, 'N'}) noexcept;
+    static Executor* NewExecutor(const Pose& pose, VehicleType vehicleType) noexcept;
 
 public:
     Executor(void) = default;

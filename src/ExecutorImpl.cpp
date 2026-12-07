@@ -10,16 +10,22 @@ namespace adas
 {
 Executor* Executor::NewExecutor(const Pose& pose) noexcept
 {
-    return new (std::nothrow) ExecutorImpl(pose);
+    return NewExecutor(pose, VehicleType::Normal);
 }
 
-ExecutorImpl::ExecutorImpl(const Pose& pose) noexcept : poseHandler(pose)
+Executor* Executor::NewExecutor(const Pose& pose, VehicleType vehicleType) noexcept
+{
+    return new (std::nothrow) ExecutorImpl(pose, vehicleType);
+}
+
+ExecutorImpl::ExecutorImpl(const Pose& pose, VehicleType vehicleType) noexcept
+    : poseHandler(pose), vehicleType(vehicleType)
 {
 }
 
 void ExecutorImpl::Execute(const std::string& commands) noexcept
 {
-    const auto cmders = Singleton<CmderFactory>::Instance().GetCmders(commands);
+    const auto cmders = Singleton<CmderFactory>::Instance().GetCmders(commands, vehicleType);
     std::for_each(cmders.begin(), cmders.end(), [this](const Cmder& cmder) noexcept {
         cmder(poseHandler);
     });

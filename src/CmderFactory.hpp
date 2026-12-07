@@ -19,13 +19,20 @@ public:
     CmderFactory(const CmderFactory&) = delete;
     CmderFactory& operator=(const CmderFactory&) = delete;
 
-    CmderList GetCmders(const std::string& commands) const;
+    CmderList GetCmders(const std::string& commands, VehicleType vehicleType) const;
 
 private:
     const std::unordered_map<char, Cmder> cmderMap{
         {'M', MoveCommand{}},
         {'L', TurnLeftCommand{}},
         {'R', TurnRightCommand{}},
+        {'F', FastCommand{}},
+        {'B', ReverseCommand{}},
+    };
+    const std::unordered_map<char, Cmder> sportsCarCmderMap{
+        {'M', MoveCommand{2}},
+        {'L', SportsCarTurnCommand<TurnLeftCommand>{}},
+        {'R', SportsCarTurnCommand<TurnRightCommand>{}},
         {'F', FastCommand{}},
         {'B', ReverseCommand{}},
     };
