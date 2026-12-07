@@ -4,7 +4,7 @@ namespace adas
 {
 CmderList CmderFactory::GetCmders(const std::string& commands, VehicleType vehicleType) const
 {
-    const auto& commandMap = vehicleType == VehicleType::SportsCar ? sportsCarCmderMap : cmderMap;
+    const auto& commandMap = GetCommandMap(vehicleType);
     CmderList cmders;
     for (const auto cmd : commands) {
         const auto it = commandMap.find(cmd);
@@ -13,5 +13,17 @@ CmderList CmderFactory::GetCmders(const std::string& commands, VehicleType vehic
         }
     }
     return cmders;
+}
+const CmderFactory::CommandMap& CmderFactory::GetCommandMap(VehicleType vehicleType) const noexcept
+{
+    switch (vehicleType) {
+    case VehicleType::SportsCar:
+        return sportsCarCmderMap;
+    case VehicleType::Bus:
+        return busCmderMap;
+    case VehicleType::Normal:
+    default:
+        return cmderMap;
+    }
 }
 }  // namespace adas

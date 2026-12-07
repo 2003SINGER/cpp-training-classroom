@@ -120,6 +120,17 @@ public:
     }
 };
 
+template <typename Turn>
+class BusTurnCommand final
+{
+public:
+    void operator()(PoseHandler& poseHandler) const noexcept
+    {
+        poseHandler.MoveOneStep();
+        Turn{}(poseHandler);
+    }
+};
+
 class FastCommand final
 {
 public:

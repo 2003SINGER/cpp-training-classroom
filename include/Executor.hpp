@@ -10,7 +10,7 @@ struct Pose {
     char heading;
 };
 
-enum class VehicleType { Normal, SportsCar };
+enum class VehicleType { Normal, SportsCar, Bus };
 
 class Executor
 {

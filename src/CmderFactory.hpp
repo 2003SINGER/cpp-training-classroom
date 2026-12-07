@@ -22,17 +22,27 @@ public:
     CmderList GetCmders(const std::string& commands, VehicleType vehicleType) const;
 
 private:
-    const std::unordered_map<char, Cmder> cmderMap{
+    using CommandMap = std::unordered_map<char, Cmder>;
+    const CommandMap& GetCommandMap(VehicleType vehicleType) const noexcept;
+
+    const CommandMap cmderMap{
         {'M', MoveCommand{}},
         {'L', TurnLeftCommand{}},
         {'R', TurnRightCommand{}},
         {'F', FastCommand{}},
         {'B', ReverseCommand{}},
     };
-    const std::unordered_map<char, Cmder> sportsCarCmderMap{
+    const CommandMap sportsCarCmderMap{
         {'M', MoveCommand{2}},
         {'L', SportsCarTurnCommand<TurnLeftCommand>{}},
         {'R', SportsCarTurnCommand<TurnRightCommand>{}},
+        {'F', FastCommand{}},
+        {'B', ReverseCommand{}},
+    };
+    const CommandMap busCmderMap{
+        {'M', MoveCommand{}},
+        {'L', BusTurnCommand<TurnLeftCommand>{}},
+        {'R', BusTurnCommand<TurnRightCommand>{}},
         {'F', FastCommand{}},
         {'B', ReverseCommand{}},
     };
